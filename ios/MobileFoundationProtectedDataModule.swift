@@ -18,7 +18,7 @@ public final class MobileFoundationProtectedDataModule: Module {
       self.availability.wait(id: id) { result in
         switch result {
         case .success: promise.resolve()
-        case .failure: promise.reject("ERR_PROTECTED_DATA_WAIT_CANCELLED", "Protected-data wait was cancelled")
+        case .failure: promise.reject("ERR_PROTECTED_DATA_WAIT_CANCELLED", "Protected-data wait was canceled")
         }
       }
     }.runOnQueue(.main)

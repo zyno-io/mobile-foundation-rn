@@ -3,7 +3,7 @@ import Foundation
 /// UIKit supplies the availability query and notification in the Expo module.
 /// Keeping the coordinator independent of UIKit permits deterministic race tests.
 final class ProtectedDataAvailability {
-  enum WaitError: Error { case cancelled }
+  enum WaitError: Error { case canceled }
 
   private let isAvailable: () -> Bool
   private let notifications: NotificationCenter
@@ -40,7 +40,7 @@ final class ProtectedDataAvailability {
     precondition(Thread.isMainThread)
     let completion = waiters.removeValue(forKey: id)
     removeObserverIfIdle()
-    completion?(.failure(.cancelled))
+    completion?(.failure(.canceled))
   }
 
   func cancelAll() {
@@ -48,7 +48,7 @@ final class ProtectedDataAvailability {
     let pending = waiters
     waiters.removeAll()
     removeObserverIfIdle()
-    pending.values.forEach { $0(.failure(.cancelled)) }
+    pending.values.forEach { $0(.failure(.canceled)) }
   }
 
   private func resolveIfAvailable() {
